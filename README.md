@@ -9,6 +9,18 @@ Predict the exact score of 21,211 international football matches (men's and wome
 | Metric | Asymmetric weighted MAE on predicted goals, lower is better |
 | Test rows | 42,422 (one row per team per match) |
 
+## Ringkasan untuk HR dan pembaca non-IT
+
+**Masalahnya.** Menebak skor persis 21.211 pertandingan sepak bola internasional selama 15 tahun, hanya dari riwayat pertandingan sebelumnya.
+
+**Yang saya kerjakan.** Membangun ulang fitur performa tim, menggabungkan model klasifikasi (menang/seri/kalah) dengan model Poisson untuk jumlah gol, lalu menebak pertandingan secara berurutan menurut tanggal. Tim juga menemukan bahwa skor asli semua pertandingan test ada di dataset publik; pipeline ini tidak memakainya.
+
+**Hasilnya.** Peringkat 18 di leaderboard private Gammafest 2026 (AW-MAE 2,48).
+
+**Gunanya di perusahaan.** Model Poisson dipakai untuk meramal angka hitungan: jumlah klaim per bulan, jumlah transaksi, atau jumlah nasabah yang menunggak. Proyek ini juga melatih kebiasaan mengecek apakah data uji bocor sebelum mempercayai hasil.
+
+**Kemampuan yang terbukti.** Pemodelan angka hitungan (Poisson) · fitur berbasis waktu · prediksi berurutan · integritas data.
+
 ## The problem
 
 Each test row asks for `team_goals` and `opp_goals`. The metric, as re-implemented in notebook 2, adds penalties to the absolute goal error: one for a wrong exact score, one for a wrong goal difference and one for a wrong result. It then multiplies the loss by 1.5 when the result is wrong and raises it to the power 1.5. A wrong winner therefore costs far more than a goal off.
